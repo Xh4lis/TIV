@@ -9,13 +9,13 @@ void computeHistogram(const string& histTitle,const Mat& img){
 	// INIT		
 	int histSize = 255; // Number of bins
 	float range[] = { 0, 255 } ; // Range of pixel values
-  const float* histRange = { range };  
+	const float* histRange = { range };
 	bool uniform = true; 
 	bool accumulate = false;	
 	
 	// Number of histograms to compute (1: grayLevel or 3: BGR)
 	int numChannels = img.channels();
-  MatND* hist = new MatND[numChannels];
+	MatND* hist = new MatND[numChannels];
 	
 	// Split BRG if needed
 	vector<Mat> channels;
