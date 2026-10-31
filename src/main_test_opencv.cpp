@@ -91,20 +91,40 @@ int main(int argc, char** argv)
     //cout << "Press a key to exit" << endl;
     //waitKey(0);
 
-    //PARTIE 1 : ETUDE DES COMPOSANTES HSV
     char repertoire[1024];
     if (getcwd(repertoire, sizeof(repertoire)) != NULL) {
         cout << "Le répertoire de travail actuel est : " << repertoire << endl;
     }
-    Mat img = imread("../NicIcon/all-scans/00103.png", IMREAD_COLOR);
-    Mat imageReduite;
-    resize(img, imageReduite, Size(), 0.3, 0.3);
 
+    Mat img = imread("../NicIcon/all-scans/00103.png", IMREAD_COLOR);
     if (img.empty()) {
         cout << "Erreur de chargement de l'image" << endl;
         return -1;
     }
+    
+    Mat imageReduite;
+    resize(img, imageReduite, Size(), 0.3, 0.3);
+    // 1 : EXTRACTION DE LA GRILLE
+    Mat gray, binInverse;
+    cvtColor(imageReduite, gray, COLOR_BGR2GRAY);
+    threshold(gray, binInverse, 0, 255, THRESH_BINARY_INV | THRESH_OTSU);
 
+    Mat horizontal;
+    Mat horizontalKernel = getStructuringElement(MORPH_RECT, Size(40,1));
+    morphologyEx(binInverse,horizontal,MORPH_OPEN, horizontalKernel);
+
+    Mat vertical;
+    Mat verticalKernel = getStructuringElement(MORPH_RECT, Size(1,40));
+    morphologyEx(binInverse,vertical,MORPH_OPEN, verticalKernel);
+
+    imshow("grille ligne", horizontal);
+    imshow("grille col", vertical);
+
+    Mat grille;
+    add(horizontal, vertical, grille); // fusion de la grille vertical-horizontal
+    imshow("Grille Propre", grille);
+
+    //PARTIE 2 : ETUDE DES COMPOSANTES HSV
     //décomposition HSV
     Mat hsvImg;
     cvtColor(imageReduite, hsvImg, COLOR_BGR2HSV);
@@ -114,22 +134,23 @@ int main(int argc, char** argv)
     split(hsvImg, channels);
 
     //affichage
-    imshow("Canal S", channels[1]);
+    //imshow("Canal S", channels[1]);
     //Observation : Le canal S isole le bleu grace à la forte saturation et atténue les bordures (ce que l'on souhaite)
     Mat imageSeuillage;
     cv::threshold(channels[1], imageSeuillage, 80, 255, cv::THRESH_BINARY);
-    imshow("Image seuillée", imageSeuillage);
+    //imshow("Image seuillée", imageSeuillage);
 
     //element structurant pour faire une fermeture
     Mat kernel = getStructuringElement(MORPH_RECT, Size(3, 3));
     Mat imageFermee;
     morphologyEx(imageSeuillage,imageFermee,MORPH_CLOSE,kernel);
-    imshow("imageFermee", imageFermee);
+    //imshow("imageFermee", imageFermee);
 
     waitKey(0);
     return 0;
 
     //réalisation d'un seuillage imparfait
+    //l'extraction en amont de la grille va permettre d'extraire les coordonnées pour associé les imagettes à leur coordonnées respectives
     //Choix du canal S au vu de l'encre bleue sur l'image originale (encre bleue est une encre très saturée contrairement au noir)
     //Le canal S met donc en avant le bleu et efface le noir
     // ==> ce qu'on souhaite car on veut faire disparaitre les contours
