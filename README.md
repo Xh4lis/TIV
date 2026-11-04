@@ -1,4 +1,4 @@
-# Projet_TIV 
+_# Projet_TIV 
 
 
 
@@ -72,16 +72,32 @@ Depending on what you are making, it can be a good idea to include screenshots o
 
 ## 1. Méthodologie de traitement
 *A REVOIR*
+* **Prétraitement de la grille:** Extraire la grille des pages, definir le type de forme structurante associée à l'extraction
 * **Prétraitement :**  Quel choix de conversion (HSV?), quel type de seuillage on a choisi et pourquoi.
 * **Détection et suppression des cases :** comment on a localisé les bordures carrées et comment on les a effacé sans altérer le tracé.
-* **Extraction des ROI :** ex : calcul des boîtes englobantes autour du tracé pour générer les imagettes. ???
-* **Génération de la Vérité Terrain :** Création des couples `.png` et `.txt` avec la nomenclature `iconeID_scripterNumber_pageNumber_row_column`.
+* **Extraction des ROI :** calcul des boîtes englobantes autour du tracé pour générer les imagettes.
+* **Extraction des ROI:** extraction des metadonnnées associées à la grille pour en extraire les coordonnées.
+* **Génération de la Vérité Terrain :** Création des couples `.png` et `.txt` avec la bonne nomenclature. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## 2. Évaluation et Performances
-* **Taux de réussite global :** [Indiquer le pourcentage de symboles correctement extraits par rapport au nombre total attendu].
-* **Qualité d'extraction :** [Commenter la propreté des imagettes : restes de bordures, tracés coupés, etc.].
+* **Taux de réussite global :** 
+* **Qualité d'extraction :** 
 * **Analyse des cas d'échec :**
-    * [Exemple de problème 1 : Le tracé de l'utilisateur touche la bordure de la case]
 
 
 ## Usage

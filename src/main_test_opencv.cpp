@@ -144,7 +144,7 @@ int main(int argc, char** argv)
     Mat kernel = getStructuringElement(MORPH_RECT, Size(3, 3));
     Mat imageFermee;
     morphologyEx(imageSeuillage,imageFermee,MORPH_CLOSE,kernel);
-    //imshow("imageFermee", imageFermee);
+    imshow("imageFermee", imageFermee);
 
     waitKey(0);
     return 0;
