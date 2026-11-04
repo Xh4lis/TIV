@@ -108,7 +108,8 @@ int main(int argc, char** argv)
     Mat gray, binInverse;
     cvtColor(imageReduite, gray, COLOR_BGR2GRAY);
     threshold(gray, binInverse, 0, 255, THRESH_BINARY_INV | THRESH_OTSU);
-
+    imshow("gris", gray);
+    imshow("binInverse", binInverse);
     Mat horizontal;
     Mat horizontalKernel = getStructuringElement(MORPH_RECT, Size(40,1));
     morphologyEx(binInverse,horizontal,MORPH_OPEN, horizontalKernel);

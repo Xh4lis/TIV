@@ -1,4 +1,4 @@
-_# Projet_TIV 
+**_# Projet_TIV 
 
 
 
@@ -72,12 +72,13 @@ Depending on what you are making, it can be a good idea to include screenshots o
 
 ## 1. Méthodologie de traitement
 *A REVOIR*
-* **Prétraitement de la grille:** Extraire la grille des pages, definir le type de forme structurante associée à l'extraction
-* **Prétraitement :**  Quel choix de conversion (HSV?), quel type de seuillage on a choisi et pourquoi.
+* **Prétraitement de la grille:** Convertir l'image en niveau de gris, morpho travaillée sur la grille, d'abord une selon les horizontals puis une selon les verticals
+* **Prétraitement des imagettes:**  Conversion de la page en HSV (selon la composante S de part la couleur bleue des imagettes), quel type de seuillage (ici binaire car il permet de rendre noir les pixel en dessous d'un certain seuil) 
+on a choisi et pourquoi.
 * **Détection et suppression des cases :** comment on a localisé les bordures carrées et comment on les a effacé sans altérer le tracé.
 * **Extraction des ROI :** calcul des boîtes englobantes autour du tracé pour générer les imagettes.
 * **Extraction des ROI:** extraction des metadonnnées associées à la grille pour en extraire les coordonnées.
-* **Génération de la Vérité Terrain :** Création des couples `.png` et `.txt` avec la bonne nomenclature. 
+* **Génération de la Vérité Terrain :** Création des couples `.png` et `.txt` avec la bonne nomenclature.** 
 
 
 
