@@ -92,11 +92,11 @@ NicIcon/sorted-scans/
 
 ```mermaid
 flowchart TD
-    Start["Formulaire scanné brut (Image BGR)\nNicIcon (les 806 formulaires)"] --> Resize["Redimensionnement del'image avec les croix\n"] 
+    Start["Formulaire scanné brut (Image BGR)\nNicIcon (les 806 formulaires)"] --> Resize["Redimensionnement et recalage de l'image avec les croix\n(Détection de mires + Transformation affine / Warping)"] 
 
     subgraph S6 ["TODO : Étape 6 : Analyse et BDD"]
-        Iterate["Analyse et association"] --> OutPNG["Extraction d'un .png"] 
-        Iterate --> OutTXT["Extraction d'un .txt descriptif"]
+        Iterate["Analyse et association des métadonnées\n(Association relationnelle label, taille, scripteur, position)"] --> OutPNG["Découpage et sauvegarde de l'imagette\n(Extraction sous-image sans perte couleur : .png)"] 
+        Iterate --> OutTXT["Génération du fichier descriptif\n(Format texte standardisé : .txt)"]
         OutPNG --> Dataset[("BDD")]
         OutTXT --> Dataset
     end
@@ -111,43 +111,40 @@ flowchart TD
         Fuse --> Localisation["Localisation des cases\n(Étiquetage en composantes connexes 8-connectivité)"]
     end
 
-    Start --> HSV["Conversion en espace HSV\n"]
+    Start --> HSV["Conversion en espace HSV\n(Transformation d'espace couleur non linéaire)"]
     subgraph S2 ["Étape 2 : Extraction des imagettes"]
-        HSV --> Split["Séparation des canaux\n"]
-        Split --> S_Chan["Sélection du Canal S (Saturation)\n"]
-        S_Chan --> ThreshS["Seuillage binaire (seuil = 80)\nÉlimination bordures noires & fond blanc"]
-        ThreshS --> Close["Fermeture morphologique (Kernel 3x3)\nComblement des micro-coupures de stylo"]
-        Close --> CleanStroke["Tracés manuscrits nettoyés"]
+        HSV --> Split["Séparation des canaux\n(Extraction des plans H, S, V)"]
+        Split --> S_Chan["Sélection du Canal S (Saturation)\n(Plan de saturation chromatique)"]
+        S_Chan --> ThreshS["Seuillage binaire (seuil = 80)\n(Seuillage binaire global à seuil fixe)"]
+        ThreshS --> Close["Fermeture morphologique (Kernel 3x3)\n(Dilatation puis Érosion - Élément 3x3)"]
+        Close --> CleanStroke["Tracés manuscrits nettoyés\n(Masque binaire de l'encre bleue)"]
     end
 
     subgraph S3 ["TODO : Étape 3 : Extraction des pictogrammes"]
-        Invert --> Crop["Redimensionnement de l'image\nautour des pictogrammes"]
-        Crop --> BoundingBoxPicto["Détection contours & Boîte englobante\n"]
-        BoundingBoxPicto --> ExtractROIimage["Découpage et recadrage de l'imagette individuellement"]
-        BoundingBoxPicto --> ExtractROItext["Découpage et recadrage du texte pour chaque"]
-        ExtractROIimage --> LocalisationPicto["Localisation des cases\nCalcul des coordonnées (row, column)"]
+        Invert --> Crop["Extraction de la colonne de référence\n(Recadrage spatial / ROI de la colonne 0)"]
+        Crop --> BoundingBoxPicto["Détection contours & Boîte englobante\n(Composantes connexes & Boîtes englobantes)"]
+        BoundingBoxPicto --> ExtractROIimage["Découpage et identification de l'icône modèle\n(Template Matching par corrélation croisée normalisée)"]
+        BoundingBoxPicto --> ExtractROItext["Reconnaissance de la consigne (small/medium/large)\n(Template Matching par corrélation croisée normalisée)"]
+        ExtractROIimage --> LocalisationPicto["Localisation des cases\n(Indexation spatiale par ligne)"]
         ExtractROItext --> LocalisationPicto
         LocalisationPicto --> Iterate
     end
 
 
     subgraph S4 ["TODO : Étape 4 : Extraction du numéro de page"]
-        Invert --> CropPage["Redimensionnement de l'image\nautour du numéro de page"]
-        CropPage --> BoundingBoxPage["Détection contours & Boîte englobante\n"]
+        Invert --> CropPage["Extraction de la zone numéro de page / scripteur\n(Recadrage spatial / ROI)"]
+        CropPage --> BoundingBoxPage["Détection et lecture du numéro de page/scripteur\n(Profil de projection 1D ou Template Matching)"]
         BoundingBoxPage --> Iterate        
 
     end
 
     subgraph S5 ["TODO : Étape 5 : Extraction des ROI & Vérité Terrain"]
-        Localisation --> CropCell["Association spatiale : case (row, col) / tracé"]
+        Localisation --> CropCell["Association spatiale : case (row, col) / tracé\n(Masquage binaire / Intersection spatiale)"]
         CleanStroke --> CropCell
-        CropCell --> BoundingBox["Détection contours & Boîte englobante\n"]
-        BoundingBox --> ExtractROI["Découpage et recadrage de l'imagette individuellement"]
+        CropCell --> BoundingBox["Détection contours & Boîte englobante\n(Suivi de contours de Suzuki / Composantes connexes)"]
+        BoundingBox --> ExtractROI["Découpage et recadrage de l'imagette individuellement\n(Rectangle englobant / Bounding Box)"]
         ExtractROI --> Iterate
     end
-
-    
-    
 ```
 
 ## 4. Format des Fichiers de Vérité Terrain Produits
