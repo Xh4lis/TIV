@@ -181,3 +181,8 @@ dist
 NicIcon/sorted-scans/
 
 cours/
+
+# Build directories
+build/
+cmake-build-debug/
+
