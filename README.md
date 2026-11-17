@@ -39,6 +39,14 @@ on a choisi et pourquoi.
 * **Extraction des ROI:** extraction des metadonnnées associées à la grille pour en extraire les coordonnées.
 * **Génération de la Vérité Terrain :** Création des couples `.png` et `.txt` avec la bonne nomenclature.** 
 
+
+Vignette à gauche ==> label des imagettes
+- rotation (1 paramètre) bien extraire sur les infos des croix
+- Trier la bdd (garder des images normales des images à problème). 
+- 
+- Comment on reconnait le label (sans ia, pas un pb qui se fait avec ia)
+
+
 ## 2. Évaluation et Performances
 * **Taux de réussite global :** 
 * **Qualité d'extraction :** 

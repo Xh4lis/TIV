@@ -35,6 +35,7 @@ Une analyse approfondie du corpus NicIcon (720 scans bruts dans `all-scans/`, 80
 - **Pages 00 et 01 (Entraînement)** :
   - Les 14 icônes sont disposées dans l'ordre fixe officiel.
   - Aucune consigne de taille n'est imprimée sous le modèle de l'icône dans la colonne 0.
+  - Un T est inscrit à côté du numéro de page, ce qui permet d'identifier facilement les pages d'entrainement
   - Dans le fichier descripteur `.txt`, la métadonnée `size` doit être absente ou définie à `none` / vide s'il n'y en a pas.
 - **Pages 02 à 21 (Données)** :
   - L'ordre des icônes est aléatoire sur les 14 lignes.
@@ -55,6 +56,14 @@ Une analyse approfondie du corpus NicIcon (720 scans bruts dans `all-scans/`, 80
 #### 2.6 Fichier anormalement volumineux (`01316.png`)
 - Le scan `01316.png` pèse **2 526 KB** (plus du double de la moyenne ~1 175 KB), ce qui signale une densité de noir très élevée (ratures, artefacts de numérisation ou bruit fort). Une attention particulière au seuillage binaire est requise pour ce formulaire.
 
+
+#### 2.7 Tracé sur les croix pour la rotation
+- Certaines images possèdent des marqueurs bleux au niveau de leur croix permettant de recadrer l'image
+- Cette encre peut fausser le recadrage lors du calcul de la matrice de rotation comme on soustrait pixel par pixel (valeur d'un pixel bleu != d'un pixel blanc)
+
+#### 2.8 Probleme labellisation.
+- Sur certaines pages, on peut retrouver sur 2 lignes différentes le même pictogramme avec la même taille
+- Il faut donc bien prendre en compte les coordonnées dans l'extraction de meta données
 ---
 
 ## 3. Organisation et Tri Réalisé de la Base (`sorted-scans/`)
@@ -93,6 +102,7 @@ NicIcon/sorted-scans/
 ```mermaid
 flowchart TD
     Start["Formulaire scanné brut (Image BGR)\nNicIcon (les 806 formulaires)"] --> Resize["Redimensionnement et recalage de l'image avec les croix\n(Détection de mires + Transformation affine / Warping)"] 
+        Resize --> Gray["Conversion en niveaux de gris\n(Transformation linéaire de luminance Y)"]
 
     subgraph S6 ["TODO : Étape 6 : Analyse et BDD"]
         Iterate["Analyse et association des métadonnées\n(Association relationnelle label, taille, scripteur, position)"] --> OutPNG["Découpage et sauvegarde de l'imagette\n(Extraction sous-image sans perte couleur : .png)"] 
@@ -102,7 +112,6 @@ flowchart TD
     end
 
     subgraph S1 ["Étape 1 : Pré-traitement de la grille"]
-        Resize --> Gray["Conversion en niveaux de gris\n(Transformation linéaire de luminance Y)"]
         Gray --> Invert["Inversion des niveaux de gris\n(Seuillage automatique d'Otsu)"]
         Invert --> Vertical["Extraction des lignes verticales\n(Ouverture morphologique - Élément 1x40)"]
         Invert --> Horizontal["Extraction des lignes horizontales\n(Ouverture morphologique - Élément 40x1)"]
@@ -111,7 +120,7 @@ flowchart TD
         Fuse --> Localisation["Localisation des cases\n(Étiquetage en composantes connexes 8-connectivité)"]
     end
 
-    Start --> HSV["Conversion en espace HSV\n(Transformation d'espace couleur non linéaire)"]
+    Resize --> HSV["Conversion en espace HSV\n(Transformation d'espace couleur non linéaire)"]
     subgraph S2 ["Étape 2 : Extraction des imagettes"]
         HSV --> Split["Séparation des canaux\n(Extraction des plans H, S, V)"]
         Split --> S_Chan["Sélection du Canal S (Saturation)\n(Plan de saturation chromatique)"]

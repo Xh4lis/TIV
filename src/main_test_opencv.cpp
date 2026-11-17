@@ -103,6 +103,7 @@ int main(int argc, char** argv)
     }
     
     Mat imageReduite;
+    imshow("image", img);
     resize(img, imageReduite, Size(), 0.3, 0.3);
     // 1 : EXTRACTION DE LA GRILLE
     Mat gray, binInverse;
