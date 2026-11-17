@@ -1,0 +1,20 @@
+[
+{
+  "directory": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/build",
+  "command": "/usr/bin/g++  -I/home/heloiseg/Documents/TIV/Projet/projet_tiv/include -isystem /usr/local/include/opencv4 -g -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o -c /home/heloiseg/Documents/TIV/Projet/projet_tiv/src/histogram.cpp",
+  "file": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/src/histogram.cpp",
+  "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o"
+},
+{
+  "directory": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/build",
+  "command": "/usr/bin/g++  -I/home/heloiseg/Documents/TIV/Projet/projet_tiv/include -isystem /usr/local/include/opencv4 -g -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o -c /home/heloiseg/Documents/TIV/Projet/projet_tiv/src/main_test_opencv.cpp",
+  "file": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/src/main_test_opencv.cpp",
+  "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o"
+},
+{
+  "directory": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/build",
+  "command": "/usr/bin/g++  -I/home/heloiseg/Documents/TIV/Projet/projet_tiv/include -isystem /usr/local/include/opencv4 -g -std=gnu++14 -o CMakeFiles/croix.dir/src/croix.cpp.o -c /home/heloiseg/Documents/TIV/Projet/projet_tiv/src/croix.cpp",
+  "file": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/src/croix.cpp",
+  "output": "CMakeFiles/croix.dir/src/croix.cpp.o"
+}
+]

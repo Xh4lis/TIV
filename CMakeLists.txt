@@ -17,3 +17,5 @@ add_executable(Projet_OpenCV_CMake
 
 target_link_libraries(Projet_OpenCV_CMake ${OpenCV_LIBS})
 
+add_executable(croix src/croix.cpp)
+target_link_libraries(croix ${OpenCV_LIBS})

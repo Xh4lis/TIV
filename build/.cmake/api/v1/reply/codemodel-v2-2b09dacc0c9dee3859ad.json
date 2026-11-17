@@ -1,0 +1,69 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.14"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "Projet_OpenCV_CMake",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "Projet_OpenCV_CMake::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Projet_OpenCV_CMake-Debug-e1c6b60a2fb30d171e23.json",
+					"name" : "Projet_OpenCV_CMake",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "croix::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-croix-Debug-694fc0f816db6c502ecf.json",
+					"name" : "croix",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/heloiseg/Documents/TIV/Projet/projet_tiv/build",
+		"source" : "/home/heloiseg/Documents/TIV/Projet/projet_tiv"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

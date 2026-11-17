@@ -1,0 +1,4 @@
+/home/heloiseg/Documents/TIV/Projet/projet_tiv/build/CMakeFiles/Projet_OpenCV_CMake.dir
+/home/heloiseg/Documents/TIV/Projet/projet_tiv/build/CMakeFiles/croix.dir
+/home/heloiseg/Documents/TIV/Projet/projet_tiv/build/CMakeFiles/edit_cache.dir
+/home/heloiseg/Documents/TIV/Projet/projet_tiv/build/CMakeFiles/rebuild_cache.dir

@@ -82,9 +82,12 @@ on a choisi et pourquoi.
 
 
 
-
-
-
+Vignette à gauche ==> label des imagettes
+- rotation (1 paramètre) bien extraire sur les infos des croix
+- Trier la bdd (garder des images normales des images à problème). 
+- 
+- Comment on reconnait le label (sans ia, pas un pb qui se fait avec ia)
+- 
 
 
 
