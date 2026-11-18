@@ -1,20 +1,38 @@
 [
 {
-  "directory": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/build",
-  "command": "/usr/bin/g++  -I/home/heloiseg/Documents/TIV/Projet/projet_tiv/include -isystem /usr/local/include/opencv4 -g -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o -c /home/heloiseg/Documents/TIV/Projet/projet_tiv/src/histogram.cpp",
-  "file": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/src/histogram.cpp",
+  "directory": "/home/thao/Documents/S7/CV/Projet/projet_tiv/build",
+  "command": "/usr/bin/c++  -I/home/thao/Documents/S7/CV/Projet/projet_tiv/include -isystem /usr/include/opencv5 -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/histogram.cpp",
+  "file": "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/histogram.cpp",
   "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o"
 },
 {
-  "directory": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/build",
-  "command": "/usr/bin/g++  -I/home/heloiseg/Documents/TIV/Projet/projet_tiv/include -isystem /usr/local/include/opencv4 -g -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o -c /home/heloiseg/Documents/TIV/Projet/projet_tiv/src/main_test_opencv.cpp",
-  "file": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/src/main_test_opencv.cpp",
-  "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o"
+  "directory": "/home/thao/Documents/S7/CV/Projet/projet_tiv/build",
+  "command": "/usr/bin/c++  -I/home/thao/Documents/S7/CV/Projet/projet_tiv/include -isystem /usr/include/opencv5 -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/rotation.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/rotation.cpp",
+  "file": "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/rotation.cpp",
+  "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/rotation.cpp.o"
 },
 {
-  "directory": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/build",
-  "command": "/usr/bin/g++  -I/home/heloiseg/Documents/TIV/Projet/projet_tiv/include -isystem /usr/local/include/opencv4 -g -std=gnu++14 -o CMakeFiles/croix.dir/src/croix.cpp.o -c /home/heloiseg/Documents/TIV/Projet/projet_tiv/src/croix.cpp",
-  "file": "/home/heloiseg/Documents/TIV/Projet/projet_tiv/src/croix.cpp",
-  "output": "CMakeFiles/croix.dir/src/croix.cpp.o"
+  "directory": "/home/thao/Documents/S7/CV/Projet/projet_tiv/build",
+  "command": "/usr/bin/c++  -I/home/thao/Documents/S7/CV/Projet/projet_tiv/include -isystem /usr/include/opencv5 -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/grille.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/grille.cpp",
+  "file": "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/grille.cpp",
+  "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/grille.cpp.o"
+},
+{
+  "directory": "/home/thao/Documents/S7/CV/Projet/projet_tiv/build",
+  "command": "/usr/bin/c++  -I/home/thao/Documents/S7/CV/Projet/projet_tiv/include -isystem /usr/include/opencv5 -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/trace.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/trace.cpp",
+  "file": "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/trace.cpp",
+  "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/trace.cpp.o"
+},
+{
+  "directory": "/home/thao/Documents/S7/CV/Projet/projet_tiv/build",
+  "command": "/usr/bin/c++  -I/home/thao/Documents/S7/CV/Projet/projet_tiv/include -isystem /usr/include/opencv5 -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/roi.cpp",
+  "file": "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/roi.cpp",
+  "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.o"
+},
+{
+  "directory": "/home/thao/Documents/S7/CV/Projet/projet_tiv/build",
+  "command": "/usr/bin/c++  -I/home/thao/Documents/S7/CV/Projet/projet_tiv/include -isystem /usr/include/opencv5 -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/main_test_opencv.cpp",
+  "file": "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/main_test_opencv.cpp",
+  "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o"
 }
 ]

@@ -8,8 +8,13 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/heloiseg/Documents/TIV/Projet/projet_tiv/src/histogram.cpp" "CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o" "gcc" "CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o.d"
-  "/home/heloiseg/Documents/TIV/Projet/projet_tiv/src/main_test_opencv.cpp" "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o" "gcc" "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o.d"
+  "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/grille.cpp" "CMakeFiles/Projet_OpenCV_CMake.dir/src/grille.cpp.o" "gcc" "CMakeFiles/Projet_OpenCV_CMake.dir/src/grille.cpp.o.d"
+  "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/histogram.cpp" "CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o" "gcc" "CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o.d"
+  "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/main_test_opencv.cpp" "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o" "gcc" "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o.d"
+  "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/roi.cpp" "CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.o" "gcc" "CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.o.d"
+  "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/rotation.cpp" "CMakeFiles/Projet_OpenCV_CMake.dir/src/rotation.cpp.o" "gcc" "CMakeFiles/Projet_OpenCV_CMake.dir/src/rotation.cpp.o.d"
+  "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/trace.cpp" "CMakeFiles/Projet_OpenCV_CMake.dir/src/trace.cpp.o" "gcc" "CMakeFiles/Projet_OpenCV_CMake.dir/src/trace.cpp.o.d"
+  "" "Projet_OpenCV_CMake" "gcc" "CMakeFiles/Projet_OpenCV_CMake.dir/link.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
