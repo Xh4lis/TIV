@@ -7,7 +7,7 @@
 using namespace cv;
 using namespace std;
 
-int main(int argc, char** argv)
+int rotation()
 {
     // Image à redresser
     Mat img = imread("../NicIcon/w033-scans/03310.png", IMREAD_COLOR);
