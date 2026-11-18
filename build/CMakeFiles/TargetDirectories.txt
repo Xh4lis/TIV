@@ -1,3 +1,0 @@
-/home/thao/Documents/S7/CV/Projet/projet_tiv/build/CMakeFiles/Projet_OpenCV_CMake.dir
-/home/thao/Documents/S7/CV/Projet/projet_tiv/build/CMakeFiles/edit_cache.dir
-/home/thao/Documents/S7/CV/Projet/projet_tiv/build/CMakeFiles/rebuild_cache.dir
