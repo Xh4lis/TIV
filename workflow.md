@@ -101,9 +101,8 @@ NicIcon/sorted-scans/
 
 ```mermaid
 flowchart TD
-    subgraph S0 ["Etape 0 : Pré-traitement & Redressement"]
+    subgraph S0 ["Etape 0 : Pré-traitement & Redressement & Recentrage"]
         Start["Formulaire scanné brut (Image BGR)\nNicIcon (les 806 formulaires)"] --> Resize["Redimensionnement et recalage de l'image avec les croix\n(Détection de mires + Transformation affine / Warping)"] 
-        Resize --> Gray["Conversion en niveaux de gris\n(Transformation linéaire de luminance Y)"]
     end
     
     subgraph S6 ["TODO : Étape 6 : Analyse et BDD"]
@@ -114,6 +113,7 @@ flowchart TD
     end
 
     subgraph S1 ["Étape 1 : Détection de la grille"]
+        Resize --> Gray["Conversion en niveaux de gris\n(Transformation linéaire de luminance Y)"]
         Gray --> Invert["Inversion des niveaux de gris\n(Seuillage automatique d'Otsu)"]
         Invert --> Vertical["Extraction des lignes verticales\n(Ouverture morphologique - Élément 1x40)"]
         Invert --> Horizontal["Extraction des lignes horizontales\n(Ouverture morphologique - Élément 40x1)"]
