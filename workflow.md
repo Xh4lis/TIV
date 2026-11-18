@@ -101,9 +101,11 @@ NicIcon/sorted-scans/
 
 ```mermaid
 flowchart TD
-    Start["Formulaire scanné brut (Image BGR)\nNicIcon (les 806 formulaires)"] --> Resize["Redimensionnement et recalage de l'image avec les croix\n(Détection de mires + Transformation affine / Warping)"] 
+    subgraph S0 ["Etape 0 : Pré-traitement & Redressement"]
+        Start["Formulaire scanné brut (Image BGR)\nNicIcon (les 806 formulaires)"] --> Resize["Redimensionnement et recalage de l'image avec les croix\n(Détection de mires + Transformation affine / Warping)"] 
         Resize --> Gray["Conversion en niveaux de gris\n(Transformation linéaire de luminance Y)"]
-
+    end
+    
     subgraph S6 ["TODO : Étape 6 : Analyse et BDD"]
         Iterate["Analyse et association des métadonnées\n(Association relationnelle label, taille, scripteur, position)"] --> OutPNG["Découpage et sauvegarde de l'imagette\n(Extraction sous-image sans perte couleur : .png)"] 
         Iterate --> OutTXT["Génération du fichier descriptif\n(Format texte standardisé : .txt)"]
@@ -111,7 +113,7 @@ flowchart TD
         OutTXT --> Dataset
     end
 
-    subgraph S1 ["Étape 1 : Pré-traitement de la grille"]
+    subgraph S1 ["Étape 1 : Détection de la grille"]
         Gray --> Invert["Inversion des niveaux de gris\n(Seuillage automatique d'Otsu)"]
         Invert --> Vertical["Extraction des lignes verticales\n(Ouverture morphologique - Élément 1x40)"]
         Invert --> Horizontal["Extraction des lignes horizontales\n(Ouverture morphologique - Élément 40x1)"]
