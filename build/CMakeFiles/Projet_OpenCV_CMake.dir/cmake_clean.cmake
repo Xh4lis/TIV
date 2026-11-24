@@ -6,6 +6,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/Projet_OpenCV_CMake.dir/src/histogram.cpp.o.d"
   "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o"
   "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o.d"
+  "CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o"
+  "CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o.d"
   "CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.o"
   "CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.o.d"
   "CMakeFiles/Projet_OpenCV_CMake.dir/src/rotation.cpp.o"

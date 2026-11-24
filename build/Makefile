@@ -212,6 +212,30 @@ src/main_test_opencv.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Projet_OpenCV_CMake.dir/build.make CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.s
 .PHONY : src/main_test_opencv.cpp.s
 
+src/page_code.o: src/page_code.cpp.o
+.PHONY : src/page_code.o
+
+# target to build an object file
+src/page_code.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Projet_OpenCV_CMake.dir/build.make CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o
+.PHONY : src/page_code.cpp.o
+
+src/page_code.i: src/page_code.cpp.i
+.PHONY : src/page_code.i
+
+# target to preprocess a source file
+src/page_code.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Projet_OpenCV_CMake.dir/build.make CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.i
+.PHONY : src/page_code.cpp.i
+
+src/page_code.s: src/page_code.cpp.s
+.PHONY : src/page_code.s
+
+# target to generate assembly for a file
+src/page_code.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Projet_OpenCV_CMake.dir/build.make CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.s
+.PHONY : src/page_code.cpp.s
+
 src/roi.o: src/roi.cpp.o
 .PHONY : src/roi.o
 
@@ -302,6 +326,9 @@ help:
 	@echo "... src/main_test_opencv.o"
 	@echo "... src/main_test_opencv.i"
 	@echo "... src/main_test_opencv.s"
+	@echo "... src/page_code.o"
+	@echo "... src/page_code.i"
+	@echo "... src/page_code.s"
 	@echo "... src/roi.o"
 	@echo "... src/roi.i"
 	@echo "... src/roi.s"

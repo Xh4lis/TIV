@@ -145,10 +145,24 @@ CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/thao/Documents/S7/CV/Projet/projet_tiv/src/roi.cpp -o CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.s
 
+CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o: CMakeFiles/Projet_OpenCV_CMake.dir/flags.make
+CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o: /home/thao/Documents/S7/CV/Projet/projet_tiv/src/page_code.cpp
+CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o: CMakeFiles/Projet_OpenCV_CMake.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/thao/Documents/S7/CV/Projet/projet_tiv/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o -MF CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o.d -o CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/page_code.cpp
+
+CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/thao/Documents/S7/CV/Projet/projet_tiv/src/page_code.cpp > CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.i
+
+CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/thao/Documents/S7/CV/Projet/projet_tiv/src/page_code.cpp -o CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.s
+
 CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o: CMakeFiles/Projet_OpenCV_CMake.dir/flags.make
 CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o: /home/thao/Documents/S7/CV/Projet/projet_tiv/src/main_test_opencv.cpp
 CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o: CMakeFiles/Projet_OpenCV_CMake.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/thao/Documents/S7/CV/Projet/projet_tiv/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/thao/Documents/S7/CV/Projet/projet_tiv/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o -MF CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o.d -o CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/main_test_opencv.cpp
 
 CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.i: cmake_force
@@ -166,6 +180,7 @@ Projet_OpenCV_CMake_OBJECTS = \
 "CMakeFiles/Projet_OpenCV_CMake.dir/src/grille.cpp.o" \
 "CMakeFiles/Projet_OpenCV_CMake.dir/src/trace.cpp.o" \
 "CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.o" \
+"CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o" \
 "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o"
 
 # External object files for target Projet_OpenCV_CMake
@@ -176,6 +191,7 @@ Projet_OpenCV_CMake: CMakeFiles/Projet_OpenCV_CMake.dir/src/rotation.cpp.o
 Projet_OpenCV_CMake: CMakeFiles/Projet_OpenCV_CMake.dir/src/grille.cpp.o
 Projet_OpenCV_CMake: CMakeFiles/Projet_OpenCV_CMake.dir/src/trace.cpp.o
 Projet_OpenCV_CMake: CMakeFiles/Projet_OpenCV_CMake.dir/src/roi.cpp.o
+Projet_OpenCV_CMake: CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o
 Projet_OpenCV_CMake: CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o
 Projet_OpenCV_CMake: CMakeFiles/Projet_OpenCV_CMake.dir/build.make
 Projet_OpenCV_CMake: CMakeFiles/Projet_OpenCV_CMake.dir/compiler_depend.ts
@@ -238,7 +254,7 @@ Projet_OpenCV_CMake: /usr/lib/libopencv_geometry.so.5.0.0
 Projet_OpenCV_CMake: /usr/lib/libopencv_flann.so.5.0.0
 Projet_OpenCV_CMake: /usr/lib/libopencv_core.so.5.0.0
 Projet_OpenCV_CMake: CMakeFiles/Projet_OpenCV_CMake.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/thao/Documents/S7/CV/Projet/projet_tiv/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable Projet_OpenCV_CMake"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/thao/Documents/S7/CV/Projet/projet_tiv/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable Projet_OpenCV_CMake"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/Projet_OpenCV_CMake.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

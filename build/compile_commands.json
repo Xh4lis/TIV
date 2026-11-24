@@ -31,6 +31,12 @@
 },
 {
   "directory": "/home/thao/Documents/S7/CV/Projet/projet_tiv/build",
+  "command": "/usr/bin/c++  -I/home/thao/Documents/S7/CV/Projet/projet_tiv/include -isystem /usr/include/opencv5 -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/page_code.cpp",
+  "file": "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/page_code.cpp",
+  "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/page_code.cpp.o"
+},
+{
+  "directory": "/home/thao/Documents/S7/CV/Projet/projet_tiv/build",
   "command": "/usr/bin/c++  -I/home/thao/Documents/S7/CV/Projet/projet_tiv/include -isystem /usr/include/opencv5 -std=gnu++14 -o CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o -c /home/thao/Documents/S7/CV/Projet/projet_tiv/src/main_test_opencv.cpp",
   "file": "/home/thao/Documents/S7/CV/Projet/projet_tiv/src/main_test_opencv.cpp",
   "output": "CMakeFiles/Projet_OpenCV_CMake.dir/src/main_test_opencv.cpp.o"
