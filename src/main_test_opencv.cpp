@@ -17,12 +17,18 @@ static const String ColorMaps[] = { "Autumn", "Bone", "Jet", "Winter", "Rainbow"
 int main(int argc, char** argv)
 {
     // Chargement des images
-    //string chemin = "../NicIcon/all-scans/03310.png";
-    string chemin = argv[1];
+    string chemin = "../NicIcon/all-scans/03310.png";
+    if (argc > 1){
+        chemin = argv[1];
+    }
     Mat img = imread(chemin, IMREAD_COLOR);
     Mat croix = imread("../croix.png", IMREAD_GRAYSCALE);
     Mat imgTreated = rotation(img, croix);
 
+    int numeroPage = detecterPage(imgTreated);
+    cout << "Numéro de Page : " << numeroPage << endl;
+
+    //template matching sur le T 
     bool training = test(imgTreated);
 
     // Grille & Cases
@@ -32,8 +38,13 @@ int main(int argc, char** argv)
     // Trace manuscrit
     Mat trace = extraireTrace(imgTreated, 80);
 
+    float echelle = 0.3f;
+    string scripter = "033";
+    string pageStr =  to_string(numeroPage);
+
     // Extraction & Export
-    exporterSnippets(img, cases, trace, echelle, chemin, training);
+    exporterSnippets(img, cases, trace, echelle, scripter, pageStr, training);
+    return 0;
 
     /*
     char repertoire[1024];
