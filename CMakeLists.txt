@@ -16,12 +16,13 @@ add_executable(Projet_OpenCV_CMake
         include/roi.hpp
         include/page_code.hpp
         src/histogram.cpp
-        src/rotation.cpp
         src/grille.cpp
         src/trace.cpp
         src/roi.cpp
+        src/rotation.cpp
         src/page_code.cpp
         src/main_test_opencv.cpp
 )
 
 target_link_libraries(Projet_OpenCV_CMake ${OpenCV_LIBS})
+

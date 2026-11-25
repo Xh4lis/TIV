@@ -81,7 +81,7 @@ int rotation()
     double dx = centreCroixHD.x - centreCroixBG.x;
     double angleActuel = atan2(dy, dx) * 180.0 / CV_PI; // Conversion de radians en degrés
 
-    // éfinition de l'angle de référence
+    // Définition de l'angle de référence
     double angleReference = -54.7; 
 
     // Calcul de la correction à appliquer
@@ -97,8 +97,47 @@ int rotation()
     warpAffine(imageReduite, imageRedressee, matriceRotation, imageReduite.size(), INTER_LINEAR, BORDER_CONSTANT, Scalar(255, 255, 255));
 
     imshow("Formulaire redresse", imageRedressee);
+
+    /////////////////////////////////////////////////////
+    //recalcule les coordonnées des croix post rotation//
+    /////////////////////////////////////////////////////
+
+    int x_prime_BG = matriceRotation.at<double>(0,0) * centreCroixBG.x + matriceRotation.at<double>(0,1) * centreCroixBG.y + matriceRotation.at<double>(0,2);
+    int y_prime_BG = matriceRotation.at<double>(1,0) * centreCroixBG.x + matriceRotation.at<double>(1,1) * centreCroixBG.y + matriceRotation.at<double>(1,2);
+
+
+    int x_prime_HD = matriceRotation.at<double>(0,0) * centreCroixHD.x + matriceRotation.at<double>(0,1) * centreCroixHD.y + matriceRotation.at<double>(0,2);
+    int y_prime_HD = matriceRotation.at<double>(1,0) * centreCroixHD.x + matriceRotation.at<double>(1,1) * centreCroixHD.y + matriceRotation.at<double>(1,2);
+
+    Point BG_prime(x_prime_BG,y_prime_BG);
+    Point HD_prime(x_prime_HD, y_prime_HD);
+
+    
+
+    // Resize la page en fonction des extrémités des croix
+    int xMin = std::min(HD_prime.x, BG_prime.x) - modeleCroix.cols/2;
+    int xMax = std::max(HD_prime.x, BG_prime.x) + modeleCroix.cols/2;
+    int yMin = std::min(HD_prime.y, BG_prime.y) - modeleCroix.rows/2;
+    int yMax = std::max(HD_prime.y, BG_prime.y)+ modeleCroix.rows/2;
+
+    int largeur = xMax - xMin;
+    int hauteur = yMax - yMin;
+
+    int marge = 0; // on garde une marge de 20 pixels au cas ou pour tester
+
+    int x = std::max(0, xMin - marge);
+    int y = std::max(0, yMin - marge);
+    int w = std::min(imageRedressee.cols - x, largeur + (marge * 2));
+    int h = std::min(imageRedressee.rows - y, hauteur + (marge * 2));
+
+    cv::Rect recadrage(x, y, w, h); // Rectangle definissant la nouvelle page
+
+    Mat imageResize = imageRedressee(recadrage);
+
+    imshow("Image recadree", imageResize);
+
     waitKey(0);
     return 0;
 
-
 }
+

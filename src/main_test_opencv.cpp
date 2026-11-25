@@ -15,6 +15,7 @@ String winName="False color";
 static const String ColorMaps[] = { "Autumn", "Bone", "Jet", "Winter", "Rainbow", "Ocean", "Summer", "Spring",
                                     "Cool", "HSV", "Pink", "Hot", "Parula", "Magma", "Inferno", "Plasma", "Viridis",
                                     "Cividis", "Twilight", "Twilight Shifted", "Turbo", "User defined (random)" };
+
 int main(int argc, char** argv)
 {
     // Chargement des images
