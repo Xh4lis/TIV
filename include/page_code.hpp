@@ -3,6 +3,6 @@
 
 #include <opencv2/opencv.hpp>
 //decouper le code binaire et projeter en 1D
-int detecterPage(const cv::Mat& imgRedresseee);
+int detecterPage(const cv::Mat& imgRedressee);
 
 #endif

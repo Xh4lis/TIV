@@ -2,6 +2,7 @@
 #include <iostream>
 #include <vector>
 #include <numeric>
+#include <algorithm>
 
 using namespace cv;
 using namespace std;
@@ -69,7 +70,7 @@ int detecterPage(const Mat& imgRedressee){
     int binaryCode = 0;
     for (int s = 0; s < 15; ++s) {
         int midX = static_cast<int>((s + 0.5) * slotWidth);
-        midX = clamp(midX, 0, bw - 1);
+        midX = max(0, min(midX, bw - 1));
         // Moyenne locale sur 3 colonnes pour lisser d'éventuels bruits
         float val = 0.0f;
         int count = 0;
@@ -88,5 +89,5 @@ int detecterPage(const Mat& imgRedressee){
     //code
     int formId = 32767 - binaryCode;
     int pageNumber = formId%100;
-    return pageNumber;
+    return formId;
 }
