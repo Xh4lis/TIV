@@ -84,32 +84,7 @@ int main(int argc, char** argv)
     add(horizontal, vertical, grille); // fusion de la grille vertical-horizontal
     imshow("Grille Propre", grille);
 
-    //PARTIE 2 : ETUDE DES COMPOSANTES HSV
-    //décomposition HSV
-    Mat hsvImg;
-    cvtColor(imageReduite, hsvImg, COLOR_BGR2HSV);
-
-    //séparer les canaux
-    vector<Mat> channels;
-    split(hsvImg, channels);
-
-    //affichage
-    //imshow("Canal S", channels[1]);
-    //Observation : Le canal S isole le bleu grace à la forte saturation et atténue les bordures (ce que l'on souhaite)
-    Mat imageSeuillage;
-    cv::threshold(channels[1], imageSeuillage, 80, 255, cv::THRESH_BINARY);
-    //imshow("Image seuillée", imageSeuillage);
-
-    //element structurant pour faire une fermeture
-    Mat kernel = getStructuringElement(MORPH_RECT, Size(3, 3));
-    Mat imageFermee;
-    morphologyEx(imageSeuillage,imageFermee,MORPH_CLOSE,kernel);
-    imshow("imageFermee", imageFermee);
-
-    waitKey(0);
-    return 0;
-    */
-
+ */
     //réalisation d'un seuillage imparfait
     //l'extraction en amont de la grille va permettre d'extraire les coordonnées pour associé les imagettes à leur coordonnées respectives
     //Choix du canal S au vu de l'encre bleue sur l'image originale (encre bleue est une encre très saturée contrairement au noir)
