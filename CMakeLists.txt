@@ -14,15 +14,15 @@ add_executable(Projet_OpenCV_CMake
         include/grille.hpp
         include/trace.hpp
         include/roi.hpp
+        include/page_code.hpp
         src/histogram.cpp
         src/grille.cpp
         src/trace.cpp
         src/roi.cpp
+        src/rotation.cpp
+        src/page_code.cpp
         src/main_test_opencv.cpp
 )
 
 target_link_libraries(Projet_OpenCV_CMake ${OpenCV_LIBS})
 
-# Exec temporaire
-add_executable(rotation src/rotation.cpp)
-target_link_libraries(rotation ${OpenCV_LIBS})

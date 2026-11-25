@@ -141,6 +141,3 @@ int rotation()
 
 }
 
-int main() {
-    rotation();
-}
