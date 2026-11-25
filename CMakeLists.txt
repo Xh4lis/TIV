@@ -14,11 +14,13 @@ add_executable(Projet_OpenCV_CMake
         include/grille.hpp
         include/trace.hpp
         include/roi.hpp
+        include/page_code.hpp
         src/histogram.cpp
         src/rotation.cpp
         src/grille.cpp
         src/trace.cpp
         src/roi.cpp
+        src/page_code.cpp
         src/main_test_opencv.cpp
 )
 
