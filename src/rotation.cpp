@@ -11,13 +11,13 @@
 using namespace cv;
 using namespace std;
 
-int rotation()
+Mat rotation()
 {
     // Image à redresser
     Mat img = imread("../NicIcon/w033-scans/03310.png", IMREAD_COLOR);
     if (img.empty()) {
         cout << "Erreur de chargement du formulaire" << endl;
-        return -1;
+        throw new Exception();
     }
     //on réduit l'image pour la voir
     Mat imageReduite;
@@ -31,7 +31,7 @@ int rotation()
     Mat modeleCroix = imread("../croix.png", IMREAD_GRAYSCALE);
     if (modeleCroix.empty()) {
         cout << "Erreur de chargement du modèle de croix" << endl;
-        return -1;
+        throw new Exception();
     }
 
     //Recherche croix haut droite
@@ -73,9 +73,7 @@ int rotation()
     Point centreCroixBG(maxLocBG.x + zoneBasGauche.x + (modeleCroix.cols / 2), 
                         maxLocBG.y + zoneBasGauche.y + (modeleCroix.rows / 2));
 
-    cout << "Croix Bas-Gauche trouvée en : " << centreCroixBG.x << ", " << centreCroixBG.y 
-        << " (Score de confiance : " << maxValBG << ")" << endl;
-
+    
     //Calcul de l'angle de la diagonale sur ce scan
     double dy = centreCroixHD.y - centreCroixBG.y;
     double dx = centreCroixHD.x - centreCroixBG.x;
@@ -86,7 +84,6 @@ int rotation()
 
     // Calcul de la correction à appliquer
     double angleCorrection = angleActuel - angleReference;
-    cout << "Correction de rotation : " << angleCorrection << " degrés" << endl;
 
     // Création de la matrice mathématique de rotation
     // On prend la croix Bas-Gauche comme point de pivot central pour faire tourner la feuille
@@ -113,7 +110,6 @@ int rotation()
     Point HD_prime(x_prime_HD, y_prime_HD);
 
     
-
     // Resize la page en fonction des extrémités des croix
     int xMin = std::min(HD_prime.x, BG_prime.x) - modeleCroix.cols/2;
     int xMax = std::max(HD_prime.x, BG_prime.x) + modeleCroix.cols/2;
@@ -137,7 +133,7 @@ int rotation()
     imshow("Image recadree", imageResize);
 
     waitKey(0);
-    return 0;
+    return imageResize;
 
 }
 

@@ -20,6 +20,7 @@ add_executable(Projet_OpenCV_CMake
         src/trace.cpp
         src/roi.cpp
         src/rotation.cpp
+        src/rotation.cpp
         src/page_code.cpp
         src/main_test_opencv.cpp
 )
