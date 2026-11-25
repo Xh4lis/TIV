@@ -30,6 +30,7 @@ static void TrackColorMap(int x, void *r){
     putText(dst, "Colormap : "+ColorMaps[p->iColormap], Point(10, 20), FONT_HERSHEY_SIMPLEX, 0.8, Scalar(255, 255, 255),2);
     imshow(winName, dst);
 }
+
 static Mat DrawMyImage(int thickness,int nbShape)
 {
     Mat img=Mat::zeros(500,256*thickness+100,CV_8UC1);
