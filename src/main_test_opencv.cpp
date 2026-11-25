@@ -31,7 +31,7 @@ int main(int argc, char** argv)
     cout << "Numéro de Page : " << numeroPage << endl;
 
     //template matching sur le T 
-    bool training = test(imgTreated);
+    //bool training = test(imgTreated);
 
     // Grille & Cases
     Mat grille = extraireGrille(imgTreated);
