@@ -90,9 +90,9 @@ static bool douteux(const ResultatModele& r) {
 
 vector<Vignette> testMatchModeles(const string &chemin, const string &dossierModeles) {
     Mat img = imread(chemin, IMREAD_COLOR);
-    if (img.empty()) { cout << "Erreur de chargement : " << chemin << endl; return -1; }
+    if (img.empty()) { cout << "Erreur de chargement : " << chemin << endl; throw runtime_error("Erreur de chargement"); }
     vector<Modele> modeles = chargerModeles(dossierModeles);
-    if (modeles.empty()) return -1;
+    if (modeles.empty()) throw runtime_error("Aucun modèle chargé");
 
     const double echelle = 0.3;
     vector<Vignette> vignettes = detecterVignettes(img, echelle, false);

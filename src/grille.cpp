@@ -1,5 +1,3 @@
-using namespace cv;
-using namespace std;
 #include "opencv2/imgproc.hpp"
 #include "opencv2/imgcodecs.hpp"
 #include "opencv2/highgui.hpp"
@@ -7,7 +5,8 @@ using namespace std;
 #include <iostream>
 #include <opencv2/opencv.hpp>
 
-
+using namespace cv;
+using namespace std;
 int grille(){
 
     char repertoire[1024];
