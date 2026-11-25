@@ -8,6 +8,7 @@
 #include "grille.hpp"
 #include "trace.hpp"
 #include "roi.hpp"
+#include "page_code.hpp"
 using namespace cv;
 using namespace std;
 String winName="False color";
@@ -43,7 +44,7 @@ int main(int argc, char** argv)
     string pageStr =  to_string(numeroPage);
 
     // Extraction & Export
-    exporterSnippets(img, cases, trace, echelle, scripter, pageStr, training);
+    exporterSnippets(img, cases, trace, echelle, scripter, pageStr);
     return 0;
 
     /*
