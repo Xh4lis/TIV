@@ -4,12 +4,15 @@
 #include <iomanip>
 #include <sstream>
 #include <sys/stat.h>
+#if __has_include("opencv2/geometry/2d.hpp")
+#include <opencv2/geometry/2d.hpp>
+#endif
 using namespace cv;
 using namespace std;
 // Liste standard des 14 icônes (ordre officiel des pages d'entraînement 00 et 01)
 static const vector<string> LABELS_DEFAUT = {"Accident", "Bomb", "Car", "Casualty", "Electricity", "Fire", "Fire_brigade", "Flood", "Gas", "Injury", "Paramedics", "Person", "Police", "Road_block"};
 
-void exporterSnippets(const cv::Mat& imgCouleurPleineRes, const std::vector<cv::Rect>& cases, const cv::Mat& masqueTrace, float echelle, const std::string& scripter, const std::string& page, const std::vector<std::string>& labels = {}){
+void exporterSnippets(const cv::Mat& imgCouleurPleineRes, const std::vector<cv::Rect>& cases, const cv::Mat& masqueTrace, float echelle, const std::string& scripter, const std::string& page, const std::vector<std::string>& labels){
     //création du dossier + init
     mkdir("snippets",0777);
     float invScale = 1.0f/echelle;
@@ -42,6 +45,45 @@ void exporterSnippets(const cv::Mat& imgCouleurPleineRes, const std::vector<cv::
         //extraction du masque de tracé
         Mat traceDansCase=masqueTrace(innerCase);
         vector<Point> pointsTrace;
-    }
+        findNonZero(traceDansCase, pointsTrace);
+        int seuilPointsBleus = 20; //définir le nombre de pixels max de couleur bleue (dans l'image)
+        if (pointsTrace.size() < seuilPointsBleus) continue;
 
+        //bounding box
+        Rect bbox = cv::boundingRect(pointsTrace);
+        Rect bboxRed(innerCase.x+bbox.x, innerCase.y+bbox.y,bbox.width, bbox.height);
+        //remise à l'echelle        
+        int fullX = static_cast<int>(bboxRed.x * invScale);
+        int fullY = static_cast<int>(bboxRed.y * invScale);
+        int fullW = static_cast<int>(bboxRed.width * invScale);
+        int fullH = static_cast<int>(bboxRed.height * invScale);
+        int pad = 3;
+        fullX = max(0, fullX - pad);
+        fullY = max(0, fullY - pad);
+        fullW = min(imgCouleurPleineRes.cols - fullX, fullW + 2 * pad);
+        fullH = min(imgCouleurPleineRes.rows - fullY, fullH + 2 * pad);
+        Rect fullROI(fullX,fullY,fullW,fullH);
+        Mat snippet = imgCouleurPleineRes(fullROI);
+        //formatage iconeID_scripter_page_row_col
+        stringstream baseName;
+        baseName << "snippets/" << labelName << "_" << scripter << "_" << page << "_" << row << "_" << col;
+        string imgPath = baseName.str() + ".png";
+        string txtPath = baseName.str() + ".txt";
+        //sauvegarde de l'image
+        imwrite(imgPath, snippet);
+        //sauvegarde du fichier descriptif .txt
+        ofstream txtFile(txtPath);
+        if (txtFile.is_open()) {
+            txtFile << "# NicIcon Ground Truth Annotation" << endl;
+            txtFile << "label " << labelName << endl;
+            txtFile << "form " << scripter << page << endl;
+            txtFile << "scripter " << scripter << endl;
+            txtFile << "page " << page << endl;
+            txtFile << "row " << row << endl;
+            txtFile << "column " << col << endl;
+            txtFile.close();
+        }
+        snippetsExportes++;
+    }
+    cout << "[exporterSnippets] " << snippetsExportes << " imagettes exportees dans ./snippets/" << endl;
 }
