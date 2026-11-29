@@ -3,9 +3,12 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
-  <component name="CMakePresetLoader"><![CDATA[{
-  "useNewFormat": true
-}]]></component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+  </component>
+  <component name="CMakePresetLoader">{
+  &quot;useNewFormat&quot;: true
+}</component>
   <component name="CMakeProjectFlavorService">
     <option name="flavorId" value="CMakePlainProjectFlavor" />
   </component>
@@ -24,6 +27,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c79849cb-ce27-464b-b0ac-8b3338cf858c" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main_test_opencv.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/main_test_opencv.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -38,15 +42,74 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.3264615333740029" />
+      <entry key="MS500" value="2.391074433137793" />
+      <entry key="S2" value="2.8264122952469473" />
+      <entry key="S5" value="2.9288065229055604" />
+      <entry key="S10" value="2.975937799745261" />
+      <entry key="S30" value="3.2612819294384727" />
+      <entry key="S60" value="4.136200170225087" />
+      <entry key="M2" value="6.42288670262677" />
+      <entry key="M5" value="11.41090552940241" />
+      <entry key="M10" value="18.41696306735473" />
+      <entry key="M15" value="28.465168316113317" />
+      <entry key="M30" value="61.1454816173867" />
+      <entry key="H1" value="101.79399371940004" />
+      <entry key="H2" value="134.78137318468853" />
+      <entry key="H4" value="155.93686832006838" />
+      <entry key="D1" value="176.52141602445434" />
+      <entry key="W1" value="180.35239420625922" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.333772533339737E-123" />
+      <entry key="S2" value="2.4028905588334576E-31" />
+      <entry key="S5" value="5.653190186894522E-13" />
+      <entry key="S10" value="7.518769970476901E-7" />
+      <entry key="S30" value="0.009093176050016695" />
+      <entry key="S60" value="0.09535814621739089" />
+      <entry key="M2" value="0.3088012243428321" />
+      <entry key="M5" value="0.6278396503285925" />
+      <entry key="M10" value="0.9131599795154118" />
+      <entry key="M15" value="1.3115445037670914" />
+      <entry key="M30" value="2.6831963495401285" />
+      <entry key="H1" value="4.456137954869752" />
+      <entry key="H2" value="5.921662910388449" />
+      <entry key="H4" value="6.869939483225184" />
+      <entry key="D1" value="7.79759661436456" />
+      <entry key="W1" value="7.970720449909938" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.1062344847530088" />
+      <entry key="MS500" value="2.015213300824495" />
+      <entry key="S2" value="2.669256637438" />
+      <entry key="S5" value="2.85883029275234" />
+      <entry key="S10" value="2.937803926140606" />
+      <entry key="S30" value="3.2446591310267388" />
+      <entry key="S60" value="4.207829942071598" />
+      <entry key="M2" value="6.711067721287541" />
+      <entry key="M5" value="12.025564614332241" />
+      <entry key="M10" value="19.321699611723076" />
+      <entry key="M15" value="29.7698573636039" />
+      <entry key="M30" value="63.82343111284338" />
+      <entry key="H1" value="106.24641771900637" />
+      <entry key="H2" value="140.70074241050406" />
+      <entry key="H4" value="162.80552173380505" />
+      <entry key="D1" value="184.31877579116866" />
+      <entry key="W1" value="188.32308022352242" />
+    </decayedShown>
+  </component>
   <component name="ProjectApplicationVersion">
     <option name="ide" value="CLion" />
     <option name="majorVersion" value="2025" />
     <option name="minorVersion" value="2.1" />
     <option name="productBranch" value="Classic" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 1
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
   <component name="ProjectId" id="3K2eG0QcGDw5X9sIZqeudlZVzGk" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -55,7 +118,10 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "C/C++ File.main_test_opencv.cpp.executor": "Run",
     "CMake Application.Projet_OpenCV_CMake.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "CidrDebugProfileConversion262": "true",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.RadMigrateCodeStyle": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -63,16 +129,20 @@
     "RunOnceActivity.cidr.known.project.marker": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "RunOnceActivity.west.config.association.type.startup.service": "true",
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "Thao",
-    "last_opened_file_path": "/home/thao/Documents/S7/CV/Projet/projet_tiv",
+    "git-widget-placeholder": "feat/detect__img",
+    "last_opened_file_path": "/home/solal/Documents/4A/Systèmes/TP9",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -106,5 +176,6 @@
     <isAutomaticCheckingOnLaunch value="false" />
     <isAutomaticFoundErrors value="true" />
     <isAutomaticReloadCMake value="true" />
+    <isAutomaticBootstrapAfterUpdate value="false" />
   </component>
 </project>

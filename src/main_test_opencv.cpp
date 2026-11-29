@@ -9,6 +9,7 @@
 #include "trace.hpp"
 #include "roi.hpp"
 #include "page_code.hpp"
+#include "match_modeles.hpp"
 using namespace cv;
 using namespace std;
 String winName="False color";
@@ -25,7 +26,7 @@ int main(int argc, char** argv)
     }
     Mat img = imread(chemin, IMREAD_COLOR);
     Mat croix = imread("../croix.png", IMREAD_GRAYSCALE);
-    Mat imgTreated = rotation(img, croix);
+    /*Mat imgTreated = rotation(img, croix);
 
     int numeroPage = detecterPage(imgTreated);
     cout << "Numéro de Page : " << numeroPage << endl;
@@ -45,7 +46,9 @@ int main(int argc, char** argv)
     string pageStr =  to_string(numeroPage);
 
     // Extraction & Export
-    exporterSnippets(img, cases, trace, echelle, scripter, pageStr);
+    exporterSnippets(img, cases, trace, echelle, scripter, pageStr);*/
+    //template matching vignettes
+    vector<Vignette> vignettes = testMatchModeles(chemin, "../raw_imagettes");
     return 0;
 
     /*
