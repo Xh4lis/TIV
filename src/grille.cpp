@@ -1,11 +1,13 @@
-using namespace cv;
-using namespace std;
+
 #include "opencv2/imgproc.hpp"
 #include "opencv2/imgcodecs.hpp"
 #include "opencv2/highgui.hpp"
 #include <unistd.h>
 #include <iostream>
 #include <opencv2/opencv.hpp>
+
+using namespace cv;
+using namespace std;
 
 
 int grille(){
@@ -45,7 +47,7 @@ int grille(){
     add(horizontal, vertical, grille); // fusion de la grille vertical-horizontal
     imshow("Grille Propre", grille);
 
-
+    waitKey(0);
     //réalisation d'un seuillage imparfait
     //l'extraction en amont de la grille va permettre d'extraire les coordonnées pour associé les imagettes à leur coordonnées respectives
     //Choix du canal S au vu de l'encre bleue sur l'image originale (encre bleue est une encre très saturée contrairement au noir)
@@ -56,4 +58,10 @@ int grille(){
     //Après le seuillage il faudra detecter les contours pour isoler nos imagettes
     //Paramètres du seuillage peut être à améliorer
     //j'ai essayé une fermeture après
+}
+
+int main(){
+    int i = grille();
+    
+    return 0;
 }

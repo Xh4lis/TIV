@@ -1,11 +1,13 @@
-using namespace cv;
-using namespace std;
 #include "opencv2/imgproc.hpp"
 #include "opencv2/imgcodecs.hpp"
 #include "opencv2/highgui.hpp"
 #include <unistd.h>
 #include <iostream>
 #include <opencv2/opencv.hpp>
+
+using namespace cv;
+using namespace std;
+
 
 int trace(){
 
@@ -49,3 +51,6 @@ int trace(){
     return 0;
 }
 
+int main() {
+    return trace();
+}
