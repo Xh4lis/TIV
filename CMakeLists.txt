@@ -17,9 +17,11 @@ add_executable(Projet_OpenCV_CMake
         include/page_code.hpp
         src/histogram.cpp
         src/grille.cpp
+        src/detect_imagettes.cpp
+        src/match_modeles.cpp
         src/trace.cpp
+        src/train_test.cpp
         src/roi.cpp
-        src/rotation.cpp
         src/rotation.cpp
         src/page_code.cpp
         src/main_test_opencv.cpp

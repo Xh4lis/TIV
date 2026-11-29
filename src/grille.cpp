@@ -1,3 +1,4 @@
+#include "grille.hpp"
 #include "opencv2/imgproc.hpp"
 #include "opencv2/imgcodecs.hpp"
 #include "opencv2/highgui.hpp"
@@ -8,22 +9,13 @@
 using namespace cv;
 using namespace std;
 
-int grille(){
+cv::Mat extraireGrille(const cv::Mat& imageReduite){
 
     char repertoire[1024];
     if (getcwd(repertoire, sizeof(repertoire)) != NULL) {
         cout << "Le répertoire de travail actuel est : " << repertoire << endl;
     }
-
-    Mat img = imread("../NicIcon/all-scans/00103.png", IMREAD_COLOR);
-    if (img.empty()) {
-        cout << "Erreur de chargement de l'image" << endl;
-        return -1;
-    }
     
-    Mat imageReduite;
-    imshow("image", img);
-    resize(img, imageReduite, Size(), 0.3, 0.3);
     // 1 : EXTRACTION DE LA GRILLE
     Mat gray, binInverse;
     cvtColor(imageReduite, gray, COLOR_BGR2GRAY);
@@ -56,10 +48,7 @@ int grille(){
     //Après le seuillage il faudra detecter les contours pour isoler nos imagettes
     //Paramètres du seuillage peut être à améliorer
     //j'ai essayé une fermeture après
+    return grille;
 }
 
-int main(){
-    int i = grille();
-    
-    return 0;
-}
+

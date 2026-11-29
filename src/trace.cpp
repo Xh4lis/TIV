@@ -1,3 +1,4 @@
+#include "trace.hpp"
 #include "opencv2/imgproc.hpp"
 #include "opencv2/imgcodecs.hpp"
 #include "opencv2/highgui.hpp"
@@ -6,22 +7,17 @@
 #include <opencv2/opencv.hpp>
 using namespace cv;
 using namespace std;
-int trace(){
+Mat extraireTrace(const Mat& img, int seuil){
 
     char repertoire[1024];
     if (getcwd(repertoire, sizeof(repertoire)) != NULL) {
         cout << "Le répertoire de travail actuel est : " << repertoire << endl;
     }
-
-    Mat img = imread("../NicIcon/all-scans/00103.png", IMREAD_COLOR);
-    if (img.empty()) {
-        cout << "Erreur de chargement de l'image" << endl;
-        return -1;
-    }
     
     Mat imageReduite;
     imshow("image", img);
     resize(img, imageReduite, Size(), 0.3, 0.3);
+
     //PARTIE 2 : ETUDE DES COMPOSANTES HSV
     //décomposition HSV
     Mat hsvImg;
@@ -45,9 +41,6 @@ int trace(){
     imshow("imageFermee", imageFermee);
 
     waitKey(0);
-    return 0;
+    return imageFermee;
 }
 
-int main() {
-    return trace();
-}

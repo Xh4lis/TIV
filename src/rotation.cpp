@@ -11,28 +11,16 @@
 using namespace cv;
 using namespace std;
 
-Mat rotation()
+Mat rotation(const cv::Mat& img, const cv::Mat& modeleCroix)
 {
-    // Image à redresser
-    Mat img = imread("../NicIcon/w033-scans/03310.png", IMREAD_COLOR);
-    if (img.empty()) {
-        cout << "Erreur de chargement du formulaire" << endl;
-        throw new Exception();
-    }
     //on réduit l'image pour la voir
     Mat imageReduite;
     resize(img, imageReduite, Size(), 0.3, 0.3);
     imshow("imageReduite", imageReduite);
+    
     // Conversion du formulaire en niveaux de gris
     Mat gray;
     cvtColor(imageReduite, gray, COLOR_BGR2GRAY); //mettre l'image en niveau de gris
-
-    // Chargement de la croix
-    Mat modeleCroix = imread("../croix.png", IMREAD_GRAYSCALE);
-    if (modeleCroix.empty()) {
-        cout << "Erreur de chargement du modèle de croix" << endl;
-        throw new Exception();
-    }
 
     //Recherche croix haut droite
     Rect zoneHautDroite(gray.cols / 2, 0, gray.cols / 2, gray.rows / 2); //Objet
@@ -119,12 +107,10 @@ Mat rotation()
     int largeur = xMax - xMin;
     int hauteur = yMax - yMin;
 
-    int marge = 0; // on garde une marge de 20 pixels au cas ou pour tester
-
-    int x = std::max(0, xMin - marge);
-    int y = std::max(0, yMin - marge);
-    int w = std::min(imageRedressee.cols - x, largeur + (marge * 2));
-    int h = std::min(imageRedressee.rows - y, hauteur + (marge * 2));
+    int x = std::max(0, xMin);
+    int y = std::max(0, yMin);
+    int w = std::min(imageRedressee.cols - x, largeur);
+    int h = std::min(imageRedressee.rows - y, hauteur);
 
     cv::Rect recadrage(x, y, w, h); // Rectangle definissant la nouvelle page
 

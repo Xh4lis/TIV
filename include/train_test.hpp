@@ -11,11 +11,7 @@ namespace cv {
     class Mat;
 }
 
-class train_test {
-public:
-    train_test();
-    bool detecterT(cv::Mat ima);
-};
+bool detecterT(cv::Mat ima);
 
 
 #endif //PROJET_OPENCV_CMAKE_TRAIN_TEST_H

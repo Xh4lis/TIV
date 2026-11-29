@@ -9,6 +9,7 @@
 #include "trace.hpp"
 #include "roi.hpp"
 #include "page_code.hpp"
+#include "train_test.hpp"
 #include "match_modeles.hpp"
 using namespace cv;
 using namespace std;
@@ -26,13 +27,13 @@ int main(int argc, char** argv)
     }
     Mat img = imread(chemin, IMREAD_COLOR);
     Mat croix = imread("../croix.png", IMREAD_GRAYSCALE);
-    /*Mat imgTreated = rotation(img, croix);
+    Mat imgTreated = rotation(img, croix);
 
     int numeroPage = detecterPage(imgTreated);
     cout << "Numéro de Page : " << numeroPage << endl;
 
     //template matching sur le T 
-    //bool training = test(imgTreated);
+    bool training = detecterT(imgTreated);
 
     // Grille & Cases
     Mat grille = extraireGrille(imgTreated);
@@ -46,56 +47,10 @@ int main(int argc, char** argv)
     string pageStr =  to_string(numeroPage);
 
     // Extraction & Export
-    exporterSnippets(img, cases, trace, echelle, scripter, pageStr);*/
+    exporterSnippets(img, cases, trace, echelle, scripter, pageStr);
+
     //template matching vignettes
     vector<Vignette> vignettes = testMatchModeles(chemin, "../raw_imagettes");
     return 0;
 
-    /*
-    char repertoire[1024];
-    if (getcwd(repertoire, sizeof(repertoire)) != NULL) {
-        cout << "Le répertoire de travail actuel est : " << repertoire << endl;
-    }
-
-    Mat img = imread("../NicIcon/all-scans/00103.png", IMREAD_COLOR);
-    if (img.empty()) {
-        cout << "Erreur de chargement de l'image" << endl;
-        return -1;
-    }
-    
-    Mat imageReduite;
-    imshow("image", img);
-    resize(img, imageReduite, Size(), 0.3, 0.3);
-    // 1 : EXTRACTION DE LA GRILLE
-    Mat gray, binInverse;
-    cvtColor(imageReduite, gray, COLOR_BGR2GRAY);
-    threshold(gray, binInverse, 0, 255, THRESH_BINARY_INV | THRESH_OTSU);
-    imshow("gris", gray);
-    imshow("binInverse", binInverse);
-    Mat horizontal;
-    Mat horizontalKernel = getStructuringElement(MORPH_RECT, Size(40,1));
-    morphologyEx(binInverse,horizontal,MORPH_OPEN, horizontalKernel);
-
-    Mat vertical;
-    Mat verticalKernel = getStructuringElement(MORPH_RECT, Size(1,40));
-    morphologyEx(binInverse,vertical,MORPH_OPEN, verticalKernel);
-
-    imshow("grille ligne", horizontal);
-    imshow("grille col", vertical);
-
-    Mat grille;
-    add(horizontal, vertical, grille); // fusion de la grille vertical-horizontal
-    imshow("Grille Propre", grille);
-
- */
-    //réalisation d'un seuillage imparfait
-    //l'extraction en amont de la grille va permettre d'extraire les coordonnées pour associé les imagettes à leur coordonnées respectives
-    //Choix du canal S au vu de l'encre bleue sur l'image originale (encre bleue est une encre très saturée contrairement au noir)
-    //Le canal S met donc en avant le bleu et efface le noir
-    // ==> ce qu'on souhaite car on veut faire disparaitre les contours
-    //Choix sur seuillage binaire : Comme après on cherche à isoler les images, le seuillage binaire
-    // permet de faire tomber à 0 la faible saturation et ) 255 la saturation élevée.
-    //Après le seuillage il faudra detecter les contours pour isoler nos imagettes
-    //Paramètres du seuillage peut être à améliorer
-    //j'ai essayé une fermeture après
 }
