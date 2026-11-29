@@ -48,3 +48,6 @@ int trace(){
     return 0;
 }
 
+int main() {
+    return trace();
+}
