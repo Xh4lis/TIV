@@ -1,6 +1,9 @@
 #include "opencv2/imgproc.hpp"
 #include "opencv2/imgcodecs.hpp"
 #include "opencv2/highgui.hpp"
+#if __has_include("opencv2/geometry/2d.hpp")
+#include "opencv2/geometry/2d.hpp"
+#endif
 #include "detect_imagettes.hpp"
 #include <algorithm>
 #include <iostream>

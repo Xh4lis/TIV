@@ -15,6 +15,9 @@ add_executable(Projet_OpenCV_CMake
         include/trace.hpp
         include/roi.hpp
         include/page_code.hpp
+        include/detect_imagettes.hpp
+        include/match_modeles.hpp
+        include/train_test.hpp
         src/histogram.cpp
         src/grille.cpp
         src/detect_imagettes.cpp

@@ -13,6 +13,10 @@ using namespace std;
 static const vector<string> LABELS_DEFAUT = {"Accident", "Bomb", "Car", "Casualty", "Electricity", "Fire", "Fire_brigade", "Flood", "Gas", "Injury", "Paramedics", "Person", "Police", "Road_block"};
 
 void exporterSnippets(const cv::Mat& imgCouleurPleineRes, const std::vector<cv::Rect>& cases, const cv::Mat& masqueTrace, float echelle, const std::string& scripter, const std::string& page, const std::vector<std::string>& labels){
+    if (imgCouleurPleineRes.empty() || masqueTrace.empty() || cases.empty()) {
+        cerr << "[exporterSnippets] Entrees vides ou invalides." << endl;
+        return;
+    }
     //création du dossier + init
     mkdir("snippets",0777);
     float invScale = 1.0f/echelle;
@@ -42,6 +46,7 @@ void exporterSnippets(const cv::Mat& imgCouleurPleineRes, const std::vector<cv::
         int marge=4; //hardcodé en flat
         Rect innerCase(caseRect.x+marge,caseRect.y+marge, caseRect.width-2*marge, caseRect.height-2*marge);
         innerCase = innerCase & Rect(0, 0, masqueTrace.cols, masqueTrace.rows); //une par default
+        if (innerCase.width <= 0 || innerCase.height <= 0) continue;
         //extraction du masque de tracé
         Mat traceDansCase=masqueTrace(innerCase);
         vector<Point> pointsTrace;
@@ -62,6 +67,7 @@ void exporterSnippets(const cv::Mat& imgCouleurPleineRes, const std::vector<cv::
         fullY = max(0, fullY - pad);
         fullW = min(imgCouleurPleineRes.cols - fullX, fullW + 2 * pad);
         fullH = min(imgCouleurPleineRes.rows - fullY, fullH + 2 * pad);
+        if (fullW <= 0 || fullH <= 0) continue;
         Rect fullROI(fullX,fullY,fullW,fullH);
         Mat snippet = imgCouleurPleineRes(fullROI);
         //formatage iconeID_scripter_page_row_col
