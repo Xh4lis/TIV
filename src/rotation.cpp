@@ -19,8 +19,11 @@ Mat rotation(const cv::Mat& img, const cv::Mat& modeleCroix)
     imshow("imageReduite", imageReduite);
     
     // Conversion du formulaire en niveaux de gris
-    Mat gray;
-    cvtColor(imageReduite, gray, COLOR_BGR2GRAY); //mettre l'image en niveau de gris
+    vector<Mat> bgr;
+    split(imageReduite, bgr);
+    Mat gray = bgr[0];
+
+    imshow("sans bleu", gray);
 
     //Recherche croix haut droite
     Rect zoneHautDroite(gray.cols / 2, 0, gray.cols / 2, gray.rows / 2); //Objet
