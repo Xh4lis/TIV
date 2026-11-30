@@ -186,4 +186,13 @@ cours/
 # Build directories
 build/
 cmake-build-debug/
+generated/
+
+# IDE directories
+.idea/
+
+# Generated test outputs
+snippets/
+vignettes_test/
+
 
