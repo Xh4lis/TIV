@@ -1,6 +1,6 @@
-#include "../include/train_test.hpp"
-#include "../include/rotation.hpp"
+#include "train_test.hpp"
 #include <opencv2/opencv.hpp>
+#include <algorithm>
 #include <iostream>
 
 /*
@@ -12,24 +12,35 @@
 using namespace cv;
 using namespace std;
 
-bool detecterT(const Mat& imageRedressee) {
+bool detecterT(const Mat& imageRedressee, float echelle) {
     if (imageRedressee.empty()) {
         return false;
     }
 
-    // Chargement du T
-
+    // Chargement du T (en pleine résolution) et mise à l'échelle de l'image redressée
     Mat modeleT = imread("../T.png", IMREAD_GRAYSCALE);
     if (modeleT.empty()) {
         cout << "Erreur de chargement du modèle du T" << endl;
         exit(1);
     }
+    if (echelle != 1.0f) {
+        resize(modeleT, modeleT, Size(), echelle, echelle, INTER_AREA);
+    }
 
     Mat gray;
     cvtColor(imageRedressee, gray, COLOR_BGR2GRAY);
 
-    Rect zoneT(130, 170, 30, 30);
+    // Zone de recherche relative aux dimensions de l'image recadrée (coin haut-gauche)
+    int zx = static_cast<int>(0.02 * gray.cols);
+    int zy = static_cast<int>(0.0 * gray.rows);
+    int zw = std::max(modeleT.cols + 10, static_cast<int>(0.25 * gray.cols));
+    int zh = std::max(modeleT.rows + 10, static_cast<int>(0.20 * gray.rows));
+    Rect zoneT = Rect(zx, zy, zw, zh) & Rect(0, 0, gray.cols, gray.rows);
     Mat imageCropee = gray(zoneT);
+
+    if (imageCropee.cols < modeleT.cols || imageCropee.rows < modeleT.rows) {
+        return false;
+    }
 
     Mat resultat;
     matchTemplate(imageCropee, modeleT, resultat, TM_CCOEFF_NORMED);
@@ -52,7 +63,7 @@ bool detecterT(const Mat& imageRedressee) {
     cout << minLoc << endl;
     cout << maxLoc << endl;
 
-    if (max < seuil) {
+    if (max > seuil) {
         return true;
     }
 

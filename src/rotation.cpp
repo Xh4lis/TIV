@@ -11,17 +11,22 @@
 using namespace cv;
 using namespace std;
 
-Mat rotation(const cv::Mat& img, const cv::Mat& modeleCroix)
+Mat rotation(const cv::Mat& img, const cv::Mat& modeleCroix, float& echelle)
 {
+    echelle = 0.3f;
     //on réduit l'image pour la voir
     Mat imageReduite;
-    resize(img, imageReduite, Size(), 0.3, 0.3);
+    resize(img, imageReduite, Size(), echelle, echelle);
     imshow("imageReduite", imageReduite);
     
     // Conversion du formulaire en niveaux de gris
     vector<Mat> bgr;
     split(imageReduite, bgr);
-    Mat gray = bgr[0];
+    Mat gray = bgr[0].clone();
+    Mat diffBleu = bgr[0] - bgr[2];
+    Mat masqueBleu;
+    threshold(diffBleu, masqueBleu, 30, 255, THRESH_BINARY);
+    gray.setTo(255, masqueBleu);
 
     imshow("sans bleu", gray);
 
@@ -123,6 +128,6 @@ Mat rotation(const cv::Mat& img, const cv::Mat& modeleCroix)
 
     waitKey(0);
     return imageResize;
-
+    
 }
 
