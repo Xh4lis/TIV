@@ -23,7 +23,6 @@ int main(int argc, char** argv)
         chemin = argv[1];
     }
   
-  
     Mat img = imread(chemin, IMREAD_COLOR);
     Mat croix = imread("../croix.png", IMREAD_GRAYSCALE);
     float echelle = 1.0f;
