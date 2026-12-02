@@ -20,7 +20,7 @@ int detecterPage(const Mat& imgRedressee){
     //et 45% et 98% en X
     int H = imgRedressee.rows;
     int W = imgRedressee.cols;
-    int y1 = static_cast<int>(0.13*H);
+    int y1 = static_cast<int>(0.02*H);
     int y2 = static_cast<int>(0.22*H);
     int x1 = static_cast<int>(0.45*W);
     int x2 = static_cast<int>(0.98*W);
@@ -54,6 +54,10 @@ int detecterPage(const Mat& imgRedressee){
             }
         }
     }    
+    if (bestIdx == -1) {
+        cerr << "Bande code page non trouvee dans la ROI." << endl;
+        return -1;
+    }
     int bx = stats.at<int>(bestIdx, CC_STAT_LEFT);
     int by = stats.at<int>(bestIdx, CC_STAT_TOP);
     int bw = stats.at<int>(bestIdx, CC_STAT_WIDTH);
@@ -61,7 +65,10 @@ int detecterPage(const Mat& imgRedressee){
     //Projection 1D
     int yBandStart = by + static_cast<int>(0.25 * bh);
     int yBandEnd   = by + static_cast<int>(0.75 * bh);
-    Rect stripRect(bx, yBandStart, bw, max(1, yBandEnd - yBandStart));
+    Rect stripRect = Rect(bx, yBandStart, bw, max(1, yBandEnd - yBandStart)) & Rect(0, 0, grayRoi.cols, grayRoi.rows);
+    if (stripRect.width <= 0 || stripRect.height <= 0) {
+        return -1;
+    }
     Mat stripMat = grayRoi(stripRect);
     Mat proj1D;
     reduce(stripMat, proj1D, 0, REDUCE_AVG, CV_32F);

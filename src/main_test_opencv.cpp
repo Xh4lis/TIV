@@ -26,8 +26,12 @@ int main(int argc, char** argv)
     Mat croix = imread("../croix.png", IMREAD_GRAYSCALE);
     float echelle = 0.3f;
     // Etape 0 : Pre-traitement, Redressement et Recentrage sur les croix
-    Mat imgTreated = rotation(img, croix);
+    Mat imgTreated = rotation(img, croix, echelle);
 
+    // Etape 3 : Detection Training (T) & Identification des modeles (colonne 0)
+    bool training = detecterT(imgTreated, echelle);
+    cout << "Training : " << training << endl;
+    
     // Etape 4 : Extraction du code binaire (numero de formulaire / scripteur / page)
     int codeForm = detecterPage(imgTreated);
     int numeroPage = (codeForm >= 100) ? (codeForm % 100) : codeForm;
@@ -48,8 +52,7 @@ int main(int argc, char** argv)
     // Etape 2 : Extraction du trace manuscrit (encre bleue)
     Mat trace = extraireTrace(imgTreated, 80);
 
-    // Etape 3 : Detection Training (T) & Identification des modeles (colonne 0)
-    bool training = detecterT(imgTreated);
+    
     vector<string> labels;
     if (!training) {
         // Pages 02..21 : ordre aleatoire, on reconnait les modeles de chaque ligne

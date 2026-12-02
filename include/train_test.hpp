@@ -11,7 +11,7 @@ namespace cv {
     class Mat;
 }
 
-bool detecterT(const cv::Mat& imageRedressee);
+bool detecterT(const cv::Mat& imageRedressee, float echelle = 0.3f);
 
 
 #endif //PROJET_OPENCV_CMAKE_TRAIN_TEST_H

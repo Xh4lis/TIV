@@ -14,14 +14,12 @@ Mat extraireTrace(const Mat& img, int seuil){
         cout << "Le répertoire de travail actuel est : " << repertoire << endl;
     }
     
-    Mat imageReduite;
     imshow("image", img);
-    resize(img, imageReduite, Size(), 0.3, 0.3);
 
     //PARTIE 2 : ETUDE DES COMPOSANTES HSV
     //décomposition HSV
     Mat hsvImg;
-    cvtColor(imageReduite, hsvImg, COLOR_BGR2HSV);
+    cvtColor(img, hsvImg, COLOR_BGR2HSV);
 
     //séparer les canaux
     vector<Mat> channels;
@@ -31,7 +29,7 @@ Mat extraireTrace(const Mat& img, int seuil){
     //imshow("Canal S", channels[1]);
     //Observation : Le canal S isole le bleu grace à la forte saturation et atténue les bordures (ce que l'on souhaite)
     Mat imageSeuillage;
-    cv::threshold(channels[1], imageSeuillage, 80, 255, cv::THRESH_BINARY);
+    cv::threshold(channels[1], imageSeuillage, seuil, 255, cv::THRESH_BINARY);
     //imshow("Image seuillée", imageSeuillage);
 
     //element structurant pour faire une fermeture
