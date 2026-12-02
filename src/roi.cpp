@@ -17,8 +17,10 @@ void exporterSnippets(const cv::Mat& imgCouleurPleineRes, const std::vector<cv::
         cerr << "[exporterSnippets] Entrees vides ou invalides." << endl;
         return;
     }
-    //création du dossier + init
-    mkdir("snippets",0777);
+    //création du dossier racine + sous-dossier de la page
+    mkdir("snippets", 0777);
+    string dossierPage = "snippets/" + scripter + page;
+    mkdir(dossierPage.c_str(), 0777);
     float invScale = 1.0f/echelle;
     int nbCasesTotales = static_cast<int>(cases.size());
     int snippetsExportes = 0;
@@ -64,7 +66,7 @@ void exporterSnippets(const cv::Mat& imgCouleurPleineRes, const std::vector<cv::
         Mat snippet = imgCouleurPleineRes(fullROI);
         //formatage iconeID_scripter_page_row_col
         stringstream baseName;
-        baseName << "snippets/" << labelName << "_" << scripter << "_" << page << "_" << row << "_" << col;
+        baseName << dossierPage << "/" << labelName << "_" << scripter << "_" << page << "_" << row << "_" << col;
         string imgPath = baseName.str() + ".png";
         string txtPath = baseName.str() + ".txt";
         //sauvegarde de l'image
@@ -83,5 +85,5 @@ void exporterSnippets(const cv::Mat& imgCouleurPleineRes, const std::vector<cv::
         }
         snippetsExportes++;
     }
-    cout << "[exporterSnippets] " << snippetsExportes << " imagettes exportees dans ./snippets/" << endl;
+    cout << "[exporterSnippets] " << snippetsExportes << " imagettes exportees dans " << dossierPage << "/" << endl;
 }

@@ -17,8 +17,8 @@ cv::Mat extraireGrille(const cv::Mat& imageReduite){
     double otsuThresh = threshold(gray, binInverse, 0, 255, THRESH_BINARY_INV | THRESH_OTSU);
     // Légère marge au-dessus d'Otsu pour conserver les traits fins anti-aliasés après réduction/rotation
     threshold(gray, binInverse, min(240.0, otsuThresh + 15.0), 255, THRESH_BINARY_INV);
-    imshow("gris", gray);
-    imshow("binInverse", binInverse);
+    //imshow("gris", gray);
+    //imshow("binInverse", binInverse);
 
     // Longueur du noyau relative à la largeur de l'image (robuste à l'échelle)
     int lon = max(20, imageReduite.cols / 25);
@@ -36,16 +36,15 @@ cv::Mat extraireGrille(const cv::Mat& imageReduite){
     Mat verticalKernel = getStructuringElement(MORPH_RECT, Size(1, lon));
     morphologyEx(binV, vertical, MORPH_OPEN, verticalKernel);
 
-    imshow("grille ligne", horizontal);
-    imshow("grille col", vertical);
+    //imshow("grille ligne", horizontal);
+    //imshow("grille col", vertical);
 
     Mat grille;
     add(horizontal, vertical, grille); // fusion de la grille vertical-horizontal
     // Dilatation pour combler les petites coupures résiduelles sur les bords des cases
     dilate(grille, grille, getStructuringElement(MORPH_RECT, Size(3, 3)));
-    imshow("Grille Propre", grille);
-
-    waitKey(0);
+    //imshow("Grille Propre", grille);
+    //waitKey(0);
     return grille;
 }
 

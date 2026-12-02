@@ -49,7 +49,7 @@ bool detecterT(const Mat& imageRedressee, float echelle) {
     cout << gray.rows/8 << endl;
 
 
-    imshow("zone cadre", imageCropee);
+    //imshow("zone cadre", imageCropee);
 
     double seuil = 0.5;
     double max;

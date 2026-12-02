@@ -179,7 +179,7 @@ dist
 # End of https://www.toptal.com/developers/gitignore/api/node,macos,vscode
 
 # Generated sorted database
-NicIcon/sorted-scans/
+# NicIcon/sorted-scans/
 
 cours/
 

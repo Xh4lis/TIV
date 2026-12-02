@@ -14,7 +14,7 @@ Mat extraireTrace(const Mat& img, int seuil){
         cout << "Le répertoire de travail actuel est : " << repertoire << endl;
     }
     
-    imshow("image", img);
+    //imshow("image", img);
 
     //PARTIE 2 : ETUDE DES COMPOSANTES HSV
     //décomposition HSV
@@ -36,9 +36,8 @@ Mat extraireTrace(const Mat& img, int seuil){
     Mat kernel = getStructuringElement(MORPH_RECT, Size(3, 3));
     Mat imageFermee;
     morphologyEx(imageSeuillage,imageFermee,MORPH_CLOSE,kernel);
-    imshow("imageFermee", imageFermee);
-
-    waitKey(0);
+    //imshow("imageFermee", imageFermee);
+    //waitKey(0);
     return imageFermee;
 }
 

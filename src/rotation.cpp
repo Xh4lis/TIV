@@ -17,7 +17,7 @@ Mat rotation(const cv::Mat& img, const cv::Mat& modeleCroix, float& echelle)
     //on réduit l'image pour la voir
     Mat imageReduite;
     resize(img, imageReduite, Size(), echelle, echelle);
-    imshow("imageReduite", imageReduite);
+    //imshow("imageReduite", imageReduite);
     
     // Conversion du formulaire en niveaux de gris
     vector<Mat> bgr;
@@ -28,7 +28,7 @@ Mat rotation(const cv::Mat& img, const cv::Mat& modeleCroix, float& echelle)
     threshold(diffBleu, masqueBleu, 30, 255, THRESH_BINARY);
     gray.setTo(255, masqueBleu);
 
-    imshow("sans bleu", gray);
+    //imshow("sans bleu", gray);
 
     //Recherche croix haut droite
     Rect zoneHautDroite(gray.cols / 2, 0, gray.cols / 2, gray.rows / 2); //Objet
@@ -89,7 +89,7 @@ Mat rotation(const cv::Mat& img, const cv::Mat& modeleCroix, float& echelle)
     Mat imageRedressee;
     warpAffine(imageReduite, imageRedressee, matriceRotation, imageReduite.size(), INTER_LINEAR, BORDER_CONSTANT, Scalar(255, 255, 255));
 
-    imshow("Formulaire redresse", imageRedressee);
+    //imshow("Formulaire redresse", imageRedressee);
 
     /////////////////////////////////////////////////////
     //recalcule les coordonnées des croix post rotation//
@@ -120,13 +120,16 @@ Mat rotation(const cv::Mat& img, const cv::Mat& modeleCroix, float& echelle)
     int w = std::min(imageRedressee.cols - x, largeur);
     int h = std::min(imageRedressee.rows - y, hauteur);
 
+    if (w <= 0 || h <= 0) {
+        return imageRedressee;
+    }
+
     cv::Rect recadrage(x, y, w, h); // Rectangle definissant la nouvelle page
 
-    Mat imageResize = imageRedressee(recadrage);
+    Mat imageResize = imageRedressee(recadrage).clone();
 
-    imshow("Image recadree", imageResize);
-
-    waitKey(0);
+    //imshow("Image recadree", imageResize);
+    //waitKey(0);
     return imageResize;
     
 }
