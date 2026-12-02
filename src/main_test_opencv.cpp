@@ -22,9 +22,11 @@ int main(int argc, char** argv)
     if (argc > 1){
         chemin = argv[1];
     }
+  
+  
     Mat img = imread(chemin, IMREAD_COLOR);
     Mat croix = imread("../croix.png", IMREAD_GRAYSCALE);
-    float echelle = 0.3f;
+    float echelle = 1.0f;
     // Etape 0 : Pre-traitement, Redressement et Recentrage sur les croix
     Mat imgTreated = rotation(img, croix, echelle);
 
@@ -82,7 +84,7 @@ int main(int argc, char** argv)
     ssScripter << setw(3) << setfill('0') << numeroScripteur;
     ssPage << setw(2) << setfill('0') << max(0, numeroPage);
 
-    exporterSnippets(img, cases, trace, echelle, ssScripter.str(), ssPage.str(), labels);
+    exporterSnippets(imgTreated, cases, trace, 1.0f, ssScripter.str(), ssPage.str(), labels);
 
     return 0;
 }
