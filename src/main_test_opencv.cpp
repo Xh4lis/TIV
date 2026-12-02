@@ -203,10 +203,10 @@ int main(int argc, char** argv)
          << ", 0 case: " << nbGrillesVides << ")" << endl;
     cout << "Cases detectees / Labels    : " << nbTotalCases << " cases | "
          << (nbLabelsTotal - nbLabelsUnknown) << "/" << nbLabelsTotal
-         << " modeles reconnus (unknown: " << nbLabelsUnknown << ")" << endl;
+         << " modeles reconnus (inconnu: " << nbLabelsUnknown << ")" << endl;
     cout << "Imagettes (.png) dans ./snippets/ : " << snippetsPng.size() << endl;
     if (nbAvecNomValide > 0) {
-        cout << "--- Verification Verite Terrain (d'apres noms SSSPP.png) ---" << endl;
+        cout << "--- Verification avec la Vérité terrain ---" << endl;
         cout << "Codes exacts (global)       : " << nbCodesExacts << "/" << nbAvecNomValide << endl;
         cout << "Detection Training (T)      : " << nbTrainingDetectees << "/" << nbVraiesTraining
              << " (faux positifs sur donnees: " << nbFauxPositifsT << ")" << endl;
