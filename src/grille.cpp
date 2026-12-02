@@ -14,22 +14,35 @@ cv::Mat extraireGrille(const cv::Mat& imageReduite){
     // 1 : EXTRACTION DE LA GRILLE
     Mat gray, binInverse;
     cvtColor(imageReduite, gray, COLOR_BGR2GRAY);
-    threshold(gray, binInverse, 0, 255, THRESH_BINARY_INV | THRESH_OTSU);
+    double otsuThresh = threshold(gray, binInverse, 0, 255, THRESH_BINARY_INV | THRESH_OTSU);
+    // Légère marge au-dessus d'Otsu pour conserver les traits fins anti-aliasés après réduction/rotation
+    threshold(gray, binInverse, min(240.0, otsuThresh + 15.0), 255, THRESH_BINARY_INV);
     imshow("gris", gray);
     imshow("binInverse", binInverse);
+
+    // Longueur du noyau relative à la largeur de l'image (robuste à l'échelle)
+    int lon = max(20, imageReduite.cols / 25);
+
+    // Pré-fermeture directionnelle pour éviter qu'une micro-coupure de 1 px ne casse un segment lors du MORPH_OPEN
+    Mat binH, binV;
+    morphologyEx(binInverse, binH, MORPH_CLOSE, getStructuringElement(MORPH_RECT, Size(3, 1)));
+    morphologyEx(binInverse, binV, MORPH_CLOSE, getStructuringElement(MORPH_RECT, Size(1, 3)));
+
     Mat horizontal;
-    Mat horizontalKernel = getStructuringElement(MORPH_RECT, Size(40,1));
-    morphologyEx(binInverse,horizontal,MORPH_OPEN, horizontalKernel);
+    Mat horizontalKernel = getStructuringElement(MORPH_RECT, Size(lon, 1));
+    morphologyEx(binH, horizontal, MORPH_OPEN, horizontalKernel);
 
     Mat vertical;
-    Mat verticalKernel = getStructuringElement(MORPH_RECT, Size(1,40));
-    morphologyEx(binInverse,vertical,MORPH_OPEN, verticalKernel);
+    Mat verticalKernel = getStructuringElement(MORPH_RECT, Size(1, lon));
+    morphologyEx(binV, vertical, MORPH_OPEN, verticalKernel);
 
     imshow("grille ligne", horizontal);
     imshow("grille col", vertical);
 
     Mat grille;
     add(horizontal, vertical, grille); // fusion de la grille vertical-horizontal
+    // Dilatation pour combler les petites coupures résiduelles sur les bords des cases
+    dilate(grille, grille, getStructuringElement(MORPH_RECT, Size(3, 3)));
     imshow("Grille Propre", grille);
 
     waitKey(0);
@@ -41,9 +54,10 @@ std::vector<cv::Rect> localiserCases(const cv::Mat& grilleBinaire) {
     if (grilleBinaire.empty()) return cases;
 
     // Inversion pour que l'intérieur blanc de chaque case devienne une composante connexe
+    // Connexité 4 pour qu'une discontinuité diagonale de 1 px ne fasse pas fuiter la case
     Mat inv, labels, stats, centroids;
     bitwise_not(grilleBinaire, inv);
-    int n = connectedComponentsWithStats(inv, labels, stats, centroids, 8);
+    int n = connectedComponentsWithStats(inv, labels, stats, centroids, 4);
 
     double aireImg = static_cast<double>(grilleBinaire.rows) * grilleBinaire.cols;
     vector<Rect> candidates;
