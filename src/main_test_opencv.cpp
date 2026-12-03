@@ -4,8 +4,14 @@
 #include <sstream>
 #include <string>
 #include <vector>
-#include <opencv2/opencv.hpp>
-#include <opencv2/core/utils/filesystem.hpp>
+#include <opencv4/opencv2/imgcodecs.hpp>
+#include <opencv4/opencv2/imgproc.hpp>
+#include <opencv4/opencv2/opencv.hpp>
+#include <opencv4/opencv2/core/cvstd.hpp>
+#include <opencv4/opencv2/core/fast_math.hpp>
+#include <opencv4/opencv2/core/mat.hpp>
+#include <opencv4/opencv2/core/types.hpp>
+#include <opencv4/opencv2/core/utils/filesystem.hpp>
 
 #include "detect_imagettes.hpp"
 #include "grille.hpp"
@@ -83,7 +89,7 @@ int main(int argc, char** argv)
     // J'ai bougé les deux en dessous car ne servent à rien d'être rechargés à chaque itération
     vector<Modele> modeles = chargerModeles("../raw_imagettes");
     Mat croix = imread("../croix.png", IMREAD_GRAYSCALE);
-    
+
     for (size_t idx = 0; idx < fichiers.size(); ++idx) {
         const string& chemin = fichiers[idx];
         Mat img = imread(chemin, IMREAD_COLOR);
@@ -120,7 +126,7 @@ int main(int argc, char** argv)
             << " | Scripteur : " << numeroScripteur
             << " | Page : " << numeroPage << endl;
         // Filtrage des anomalies (workflow.md 2.1 : pages 22 et 23 = texte libre, aucune icone)
-        if (numeroPage == 22 || numeroPage == 23) {cout << "  -> Page d'anomalie (" << numeroPage << "), formulaire ignore." << endl; nbEcarteesTexte++; nbTexteDetectees++; continue;}
+        //if (numeroPage == 22 || numeroPage == 23) {cout << "  -> Page d'anomalie (" << numeroPage << "), formulaire ignore." << endl; nbEcarteesTexte++; nbTexteDetectees++; continue;}
         // Etape 1 : Detection de la grille & localisation des cases
         Mat grille = extraireGrille(imgTreated);
         vector<Rect> cases = localiserCases(grille);
@@ -135,6 +141,11 @@ int main(int argc, char** argv)
             else nbGrillesPartielles++;
 
             vector<Vignette> vignettes = detecterVignettes(img, echelle, false);
+            if (vignettes.empty()) {
+                nbEcarteesTexte++;
+                nbTexteDetectees++;
+                continue;
+            }
             Mat petite, gris;
             resize(img, petite, Size(), echelle, echelle, INTER_AREA);
             cvtColor(petite, gris, COLOR_BGR2GRAY);
